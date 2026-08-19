@@ -1,0 +1,78 @@
+{{> navbar-client}}
+
+<div class="container py-4">
+
+  <a href="/client/comercio/{{business._id}}" class="btn btn-outline-brand btn-sm mb-3">
+    &larr; Volver al catálogo
+  </a>
+
+  <h5 class="fw-bold mb-3">Selecciona una dirección</h5>
+
+  <div class="row g-4">
+
+    <div class="col-lg-8">
+
+      {{#if addresses.length}}
+
+        <form id="checkoutForm" action="/client/pedido" method="POST">
+          <div class="d-flex flex-column gap-2">
+            {{#each addresses}}
+            <label class="card shadow-sm border-0 checkout-address-option">
+              <div class="card-body d-flex align-items-start">
+                <input type="radio" name="addressId" value="{{this._id}}" class="form-check-input me-3 mt-1">
+                <div>
+                  <div class="fw-semibold">{{this.name}}</div>
+                  <div class="text-muted small">{{this.description}}</div>
+                </div>
+              </div>
+            </label>
+            {{/each}}
+          </div>
+
+          <button type="submit" class="btn btn-brand mt-4 checkout-submit" disabled>Pedir</button>
+        </form>
+
+      {{else}}
+
+        <p class="text-muted text-center py-4">No tienes direcciones registradas.</p>
+        <div class="text-center">
+          <a href="/client/directions/new" class="btn btn-brand">Agregar dirección</a>
+        </div>
+
+      {{/if}}
+
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 order-summary">
+        <div class="card-body">
+
+          <div class="d-flex align-items-center mb-3">
+            <img src="{{business.logo}}" alt="{{business.name}}" class="rounded me-2 app-thumb">
+            <span class="fw-semibold">{{business.name}}</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Subtotal</span>
+            <span>${{subtotal}}</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">ITBIS</span>
+            <span>{{itbis}}%</span>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between fw-bold">
+            <span>Total</span>
+            <span>${{total}}</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

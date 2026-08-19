@@ -1,0 +1,57 @@
+{{> navbar-delivery}}
+
+<div class="container py-4">
+
+  <a href="/delivery/home" class="btn btn-outline-brand btn-sm mb-3">
+    &larr; Volver al home del delivery
+  </a>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+      <div class="text-center mb-3">
+        <h5 class="fw-bold mb-1">{{order.business.name}}</h5>
+        <span class="badge rounded-pill badge-{{order.status}}">{{order.statusLabel}}</span>
+        <div class="text-muted small mt-1">{{formatDate order.date}}, {{formatTime order.time}}</div>
+      </div>
+
+      {{#if order.isInProgress}}
+      <form action="/delivery/orders/{{order._id}}/complete" method="POST" class="mb-3">
+        <button type="submit" class="btn btn-brand w-100">Completar el pedido</button>
+      </form>
+      {{/if}}
+
+      <hr>
+
+      <h6 class="fw-bold mb-3">El pedido</h6>
+
+      <div class="d-flex flex-column gap-3 mb-3">
+        {{#each order.products}}
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <img src="{{this.image}}" alt="{{this.name}}" class="rounded app-thumb">
+            <span>{{this.name}}</span>
+          </div>
+          <span class="fw-semibold">RD$ {{this.price}}</span>
+        </div>
+        {{/each}}
+      </div>
+
+      {{#if order.isInProgress}}
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="text-muted small">Dirección</span>
+        <span class="fw-semibold small">{{order.address}}</span>
+      </div>
+      {{/if}}
+
+      <hr>
+
+      <div class="d-flex justify-content-between fw-bold">
+        <span>Total</span>
+        <span>RD$ {{order.total}}</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>

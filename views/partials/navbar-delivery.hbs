@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-2 app-navbar">
+  <div class="container">
+
+    <a class="navbar-brand fs-5" href="/delivery/home">
+      AppCenar <span class="text-brand">Delivery</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navDelivery">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navDelivery">
+
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+
+        <li class="nav-item">
+          <a class="nav-link rounded" href="/delivery/home">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link rounded" href="/delivery/profile">Mi perfil</a>
+        </li>
+
+        <li class="nav-item">
+          <form action="/logout" method="POST">
+            <button type="submit" class="btn btn-link btn-logout text-decoration-none">Cerrar sesión</button>
+          </form>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>

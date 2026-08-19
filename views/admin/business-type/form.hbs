@@ -1,0 +1,43 @@
+{{> navbar-admin}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">{{#if businessType}}Editar tipo de comercio{{else}}Nuevo tipo de comercio{{/if}}</h5>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+      <form method="POST" action="{{#if businessType}}/admin/business-type/{{businessType._id}}/edit{{else}}/admin/business-type/new{{/if}}" enctype="multipart/form-data">
+
+        {{#if businessType}}
+        <div class="text-center mb-3">
+          <img src="{{businessType.icon}}" alt="{{businessType.name}}" class="rounded app-thumb-lg">
+        </div>
+        {{/if}}
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Nombre del tipo</label>
+          <input type="text" class="form-control" id="name" name="name" value="{{businessType.name}}">
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Descripción</label>
+          <textarea class="form-control" id="description" name="description" rows="3">{{businessType.description}}</textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="icon" class="form-label">Icono del tipo</label>
+          <input type="file" class="form-control" id="icon" name="icon" accept="image/*">
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <a href="/admin/business-type" class="btn btn-outline-brand">Volver</a>
+          <button type="submit" class="btn btn-brand">{{#if businessType}}Guardar{{else}}Crear tipo de comercio{{/if}}</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

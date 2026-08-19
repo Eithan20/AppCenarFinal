@@ -1,0 +1,62 @@
+{{> navbar-business}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">{{#if product}}Editar producto{{else}}Nuevo producto{{/if}}</h5>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+      <form method="POST" action="{{#if product}}/business/productos/{{product._id}}/editar{{else}}/business/productos/nuevo{{/if}}" enctype="multipart/form-data">
+
+        {{#if product}}
+        <div class="text-center mb-3">
+          <img src="{{product.image}}" alt="{{product.name}}" class="rounded app-thumb-lg">
+        </div>
+        {{/if}}
+
+        <div class="row g-3">
+
+          <div class="col-12">
+            <label for="name" class="form-label">Nombre del producto</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{product.name}}">
+          </div>
+
+          <div class="col-12">
+            <label for="description" class="form-label">Descripción</label>
+            <textarea class="form-control" id="description" name="description" rows="2">{{product.description}}</textarea>
+          </div>
+
+          <div class="col-md-6">
+            <label for="price" class="form-label">Precio</label>
+            <input type="number" class="form-control" id="price" name="price" value="{{product.price}}">
+          </div>
+
+          <div class="col-md-6">
+            <label for="category" class="form-label">Categoría</label>
+            <select class="form-select" id="category" name="category">
+              <option value="">Selecciona una categoría</option>
+              {{#each categories}}
+              <option value="{{this._id}}">{{this.name}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="image" class="form-label">Foto del producto</label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+          </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <a href="/business/products" class="btn btn-outline-brand">Volver</a>
+          <button type="submit" class="btn btn-brand">{{#if product}}Guardar{{else}}Crear producto{{/if}}</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

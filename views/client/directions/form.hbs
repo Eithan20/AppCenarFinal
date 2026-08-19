@@ -1,0 +1,32 @@
+{{> navbar-client}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">{{#if address}}Editar dirección{{else}}Nueva dirección{{/if}}</h5>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+      <form method="POST" action="{{#if address}}/client/directions/{{address._id}}/edit{{else}}/client/directions/new{{/if}}">
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Nombre de la dirección</label>
+          <input type="text" class="form-control" id="name" name="name" value="{{address.name}}" placeholder="Casa, Oficina...">
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Descripción</label>
+          <textarea class="form-control" id="description" name="description" rows="3">{{address.description}}</textarea>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <a href="/client/directions" class="btn btn-outline-brand">Volver</a>
+          <button type="submit" class="btn btn-brand">{{#if address}}Guardar{{else}}Crear dirección{{/if}}</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

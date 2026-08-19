@@ -1,0 +1,24 @@
+version: "3.8"
+
+# Levanta MongoDB localmente para desarrollo.
+# Uso:
+#   docker compose up -d        -> arranca MongoDB en segundo plano
+#   docker compose down         -> lo detiene
+#   docker compose down -v      -> lo detiene y BORRA los datos guardados
+#
+# Con esto corriendo, tu MONGODB_URI en .env.development debe ser:
+#   mongodb://127.0.0.1:27017/appcenar_dev
+# (porque el puerto 27017 del contenedor queda expuesto a tu máquina local)
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: appcenar_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - appcenar_mongo_data:/data/db
+
+volumes:
+  appcenar_mongo_data:

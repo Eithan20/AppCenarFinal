@@ -1,0 +1,22 @@
+{{> navbar-admin}}
+
+<div class="container py-4">
+
+  <div class="card shadow-sm border-0 mx-auto confirm-delete-card">
+    <div class="card-body p-4 text-center">
+
+      <p class="fs-5 mb-4">
+        ¿Está seguro que desea eliminar este tipo de comercio y todos los comercios asociados a este tipo?
+      </p>
+
+      <div class="d-flex justify-content-center gap-2">
+        <a href="/admin/business-type" class="btn btn-outline-brand">Cancelar</a>
+        <form action="/admin/business-type/{{businessType._id}}/delete" method="POST">
+          <button type="submit" class="btn btn-danger">Aceptar</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</div>

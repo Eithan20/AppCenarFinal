@@ -1,0 +1,36 @@
+{{> navbar-admin}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">Configuración</h5>
+
+  <div class="card shadow-sm border-0 mx-auto" style="max-width: 480px;">
+    <div class="card-body p-4">
+
+      <div id="configView">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted">ITBIS</span>
+          <span class="fs-4 fw-bold">{{configuration.itbis}}%</span>
+        </div>
+        <button type="button" class="btn btn-brand w-100" data-bs-toggle="collapse" data-bs-target="#configForm">
+          Editar
+        </button>
+      </div>
+
+      <div class="collapse mt-4" id="configForm">
+        <form method="POST" action="/admin/configuration">
+          <div class="mb-3">
+            <label for="itbis" class="form-label">ITBIS (%)</label>
+            <input type="number" step="0.01" class="form-control" id="itbis" name="itbis" value="{{configuration.itbis}}">
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-brand w-100" data-bs-toggle="collapse" data-bs-target="#configForm">Volver</button>
+            <button type="submit" class="btn btn-brand w-100">Guardar</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</div>

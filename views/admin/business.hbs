@@ -1,0 +1,75 @@
+{{> navbar-admin}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">Listado de comercios</h5>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Logo</th>
+            <th>Nombre</th>
+            <th>Pedidos</th>
+            <th>Teléfono</th>
+            <th>Apertura</th>
+            <th>Cierre</th>
+            <th>Correo</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each businesses}}
+          <tr>
+            <td><img src="{{this.logo}}" alt="{{this.name}}" class="rounded app-thumb"></td>
+            <td>{{this.name}}</td>
+            <td>{{this.orderCount}}</td>
+            <td>{{this.phone}}</td>
+            <td>{{this.openTime}}</td>
+            <td>{{this.closeTime}}</td>
+            <td>{{this.email}}</td>
+            <td class="text-end">
+              {{#if this.active}}
+              <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#toggleBusiness-{{this._id}}">
+                Inactivar
+              </button>
+              {{else}}
+              <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#toggleBusiness-{{this._id}}">
+                Activar
+              </button>
+              {{/if}}
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {{#unless businesses.length}}
+  <p class="text-muted text-center py-5">No hay comercios registrados.</p>
+  {{/unless}}
+
+</div>
+
+{{#each businesses}}
+<div class="modal fade" id="toggleBusiness-{{this._id}}" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-4">
+        <p class="mb-4">
+          ¿Está seguro que desea {{#if this.active}}inactivar{{else}}activar{{/if}} el comercio
+          {{this.name}}?
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+          <button type="button" class="btn btn-outline-brand" data-bs-dismiss="modal">No</button>
+          <form action="/admin/business/{{this._id}}/toggle" method="POST">
+            <button type="submit" class="btn btn-brand">Sí</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{/each}}

@@ -1,0 +1,167 @@
+{{> navbar-admin}}
+
+<div class="container py-4">
+
+  <div class="dashboard-header">
+    <h5 class="fw-bold mb-1">Dashboard</h5>
+    <p class="text-muted mb-0">Resumen general de la plataforma</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card hero-stat-card border-0 shadow-sm h-100">
+        <div class="card-body d-flex align-items-center gap-3 p-4">
+          <div class="hero-stat-icon d-flex align-items-center justify-content-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-stat-value">{{stats.totalOrders}}</div>
+            <div class="hero-stat-label">Pedidos totales desde el inicio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card hero-stat-card border-0 shadow-sm h-100">
+        <div class="card-body d-flex align-items-center gap-3 p-4">
+          <div class="hero-stat-icon d-flex align-items-center justify-content-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 3"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-stat-value">{{stats.todayOrders}}</div>
+            <div class="hero-stat-label">Pedidos de hoy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h6 class="text-muted text-uppercase small mb-2">Actividad de usuarios</h6>
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+      <div class="card entity-stat-card shadow-sm border-0 h-100">
+        <div class="card-body p-4">
+
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l1-5h16l1 5"></path>
+                <path d="M3 9a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0"></path>
+                <path d="M5 9v10h14V9"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-muted small">Comercios</div>
+              <div class="entity-total">{{stats.totalBusinesses}}</div>
+            </div>
+          </div>
+
+          <div class="entity-progress mb-2">
+            <div class="entity-progress-bar" style="width: {{percent stats.activeBusinesses stats.totalBusinesses}}%"></div>
+          </div>
+
+          <div class="d-flex justify-content-between entity-breakdown text-muted">
+            <span><span class="dot dot-active me-1"></span>{{stats.activeBusinesses}} activos</span>
+            <span><span class="dot dot-inactive me-1"></span>{{stats.inactiveBusinesses}} inactivos</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card entity-stat-card shadow-sm border-0 h-100">
+        <div class="card-body p-4">
+
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3"></circle>
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+                <circle cx="17" cy="9" r="2.5"></circle>
+                <path d="M15.5 14.2c2.3.3 4 2.3 4 5.8"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-muted small">Clientes</div>
+              <div class="entity-total">{{stats.totalClients}}</div>
+            </div>
+          </div>
+
+          <div class="entity-progress mb-2">
+            <div class="entity-progress-bar" style="width: {{percent stats.activeClients stats.totalClients}}%"></div>
+          </div>
+
+          <div class="d-flex justify-content-between entity-breakdown text-muted">
+            <span><span class="dot dot-active me-1"></span>{{stats.activeClients}} activos</span>
+            <span><span class="dot dot-inactive me-1"></span>{{stats.inactiveClients}} inactivos</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card entity-stat-card shadow-sm border-0 h-100">
+        <div class="card-body p-4">
+
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="17" r="3"></circle>
+                <circle cx="18" cy="17" r="3"></circle>
+                <path d="M6 17l4-8h4l4 8"></path>
+                <path d="M10 9V6h3"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-muted small">Delivery</div>
+              <div class="entity-total">{{stats.totalDelivery}}</div>
+            </div>
+          </div>
+
+          <div class="entity-progress mb-2">
+            <div class="entity-progress-bar" style="width: {{percent stats.activeDelivery stats.totalDelivery}}%"></div>
+          </div>
+
+          <div class="d-flex justify-content-between entity-breakdown text-muted">
+            <span><span class="dot dot-active me-1"></span>{{stats.activeDelivery}} activos</span>
+            <span><span class="dot dot-inactive me-1"></span>{{stats.inactiveDelivery}} inactivos</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h6 class="text-muted text-uppercase small mb-2">Catálogo</h6>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body d-flex align-items-center gap-3 p-4">
+          <div class="icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8l-9-5-9 5 9 5 9-5z"></path>
+              <path d="M3 8v8l9 5 9-5V8"></path>
+              <path d="M12 13v8"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="text-muted small">Productos creados</div>
+            <div class="entity-total">{{stats.totalProducts}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

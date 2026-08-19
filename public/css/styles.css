@@ -1,0 +1,146 @@
+/* ===== Variables de marca ===== */
+:root {
+  --brand: #ff2d55;
+  --brand-dark: #c4123f;
+  --brand-light: #ffe3ea;
+
+  --status-pendiente: #ff9f1c;
+  --status-proceso: #0d6efd;
+  --status-completado: #198754;
+  --status-cancelado: #6c757d;
+}
+
+body {
+  background-color: #f7f7fb;
+}
+
+a {
+  color: var(--brand);
+}
+a:hover {
+  color: var(--brand-dark);
+}
+
+/* ===== Botones de marca (el resto de la forma la da Bootstrap) ===== */
+.btn-brand {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn-brand:hover,
+.btn-brand:focus {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.btn-outline-brand {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.btn-outline-brand:hover {
+  background-color: var(--brand);
+  color: #fff;
+}
+
+.btn-logout {
+  color: #6c757d;
+}
+.btn-logout:hover {
+  color: var(--brand-dark);
+}
+
+/* ===== Navbar ===== */
+.app-navbar .navbar-brand {
+  color: var(--brand) !important;
+  font-weight: 800;
+}
+.app-navbar .nav-link.active {
+  background-color: var(--brand);
+  color: #fff !important;
+}
+.app-navbar .nav-link:hover {
+  background-color: var(--brand-light);
+  color: var(--brand-dark);
+}
+
+/* ===== Auth (fondo degradado, Bootstrap no lo trae) ===== */
+.auth-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--brand-light) 0%, #f7f7fb 55%);
+}
+.auth-card {
+  max-width: 440px;
+  width: 100%;
+}
+.auth-logo {
+  color: var(--brand);
+}
+
+/* ===== Badges de estado de pedido ===== */
+.badge-pendiente {
+  background-color: var(--status-pendiente);
+}
+.badge-proceso {
+  background-color: var(--status-proceso);
+}
+.badge-completado {
+  background-color: var(--status-completado);
+}
+.badge-cancelado {
+  background-color: var(--status-cancelado);
+}
+
+/* ===== Tipos de comercio (home cliente) ===== */
+.type-tile {
+  transition: transform 0.15s ease;
+}
+.type-tile:hover {
+  transform: translateY(-3px);
+}
+.type-tile img {
+  height: 90px;
+  object-fit: cover;
+}
+
+/* ===== Miniaturas de imagen ===== */
+.app-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+.app-thumb-lg {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+.app-thumb-sm {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+/* ===== Resumen de pedido / selección de dirección (checkout) ===== */
+.order-summary {
+  position: sticky;
+  top: 20px;
+}
+.checkout-address-option {
+  cursor: pointer;
+}
+.checkout-address-option:has(input:checked) {
+  border: 2px solid var(--brand) !important;
+}
+
+.text-brand {
+  color: var(--brand);
+}
+
+.confirm-delete-card {
+  max-width: 480px;
+}
+
+/* ===== Dashboard admin ===== */
+.stat-card {
+  min-height: 100px;
+}

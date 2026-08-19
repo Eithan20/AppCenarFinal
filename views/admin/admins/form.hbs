@@ -1,0 +1,64 @@
+{{> navbar-admin}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">{{#if admin}}Editar administrador{{else}}Nuevo administrador{{/if}}</h5>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+      <form method="POST" action="{{#if admin}}/admin/admins/{{admin._id}}/edit{{else}}/admin/admins/new{{/if}}">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="firstName" name="firstName" value="{{admin.firstName}}">
+          </div>
+
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Apellido</label>
+            <input type="text" class="form-control" id="lastName" name="lastName" value="{{admin.lastName}}">
+          </div>
+
+          <div class="col-md-6">
+            <label for="idCard" class="form-label">Cédula</label>
+            <input type="text" class="form-control" id="idCard" name="idCard" value="{{admin.idCard}}">
+          </div>
+
+          <div class="col-md-6">
+            <label for="email" class="form-label">Correo</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{admin.email}}">
+          </div>
+
+          <div class="col-md-6">
+            <label for="username" class="form-label">Usuario</label>
+            <input type="text" class="form-control" id="username" name="username" value="{{admin.username}}">
+          </div>
+
+          <div class="col-md-6"></div>
+
+          <div class="col-md-6">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password">
+            {{#if admin}}<div class="form-text">Deja en blanco para no cambiarla.</div>{{/if}}
+          </div>
+
+          <div class="col-md-6">
+            <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
+          </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <a href="/admin/admins" class="btn btn-outline-brand">Volver</a>
+          <button type="submit" class="btn btn-brand">{{#if admin}}Guardar{{else}}Crear administrador{{/if}}</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

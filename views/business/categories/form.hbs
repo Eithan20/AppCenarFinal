@@ -1,0 +1,32 @@
+{{> navbar-business}}
+
+<div class="container py-4">
+
+  <h5 class="fw-bold mb-4">{{#if category}}Editar categoría{{else}}Nueva categoría{{/if}}</h5>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+
+      <form method="POST" action="{{#if category}}/business/categorias/{{category._id}}/editar{{else}}/business/categorias/nueva{{/if}}">
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Nombre de la categoría</label>
+          <input type="text" class="form-control" id="name" name="name" value="{{category.name}}">
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Descripción</label>
+          <textarea class="form-control" id="description" name="description" rows="3">{{category.description}}</textarea>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <a href="/business/categories" class="btn btn-outline-brand">Volver</a>
+          <button type="submit" class="btn btn-brand">{{#if category}}Guardar{{else}}Crear categoría{{/if}}</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

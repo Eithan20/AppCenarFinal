@@ -1,0 +1,16 @@
+{{> navbar-client}}
+
+<div class="container py-5">
+  <div class="card shadow-sm border-0 mx-auto" style="max-width: 480px;">
+    <div class="card-body p-4 text-center">
+      <h5 class="fw-bold mb-3">¿Estás seguro que deseas cancelar este pedido?</h5>
+
+      <div class="d-flex gap-2 justify-content-center mt-4">
+        <a href="/client/orders/{{orderId}}" class="btn btn-outline-brand">No, volver</a>
+        <form method="POST" action="/client/orders/{{orderId}}/cancel">
+          <button type="submit" class="btn btn-danger">Sí, cancelar pedido</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

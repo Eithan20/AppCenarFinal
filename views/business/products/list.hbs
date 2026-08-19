@@ -1,0 +1,38 @@
+{{> navbar-business}}
+
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="fw-bold mb-0">Mantenimiento de productos</h5>
+    <a href="/business/productos/nuevo" class="btn btn-brand">+ Producto</a>
+  </div>
+
+  {{#if products.length}}
+  <div class="d-flex flex-column gap-2">
+    {{#each products}}
+    <div class="card shadow-sm border-0">
+      <div class="card-body d-flex align-items-center justify-content-between">
+
+        <div class="d-flex align-items-center gap-3">
+          <img src="{{this.image}}" alt="{{this.name}}" class="rounded app-thumb">
+          <div>
+            <div class="fw-semibold">{{this.name}}</div>
+            <div class="text-muted small">{{this.description}}</div>
+            <div class="text-muted small">{{this.categoryName}} &middot; RD$ {{this.price}}</div>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <a href="/business/productos/{{this._id}}/editar" class="btn btn-sm btn-outline-brand">Editar</a>
+          <a href="/business/productos/{{this._id}}/eliminar" class="btn btn-sm btn-outline-danger">Eliminar</a>
+        </div>
+
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="text-muted text-center py-5">Todavía no tienes productos creados.</p>
+  {{/if}}
+
+</div>

@@ -1,0 +1,36 @@
+<div class="auth-wrapper d-flex align-items-center justify-content-center p-3">
+  <div class="card shadow-lg border-0 rounded-4 p-4 p-md-5 mx-auto auth-card">
+
+    <div class="text-center fs-3 fw-bold auth-logo">AppCenar</div>
+    <p class="text-center text-muted mb-4">Inicia sesión para continuar</p>
+
+    <form method="POST" action="/login">
+
+      <div class="mb-3">
+        <label for="username" class="form-label">Correo o nombre de usuario</label>
+        <input type="text" class="form-control" id="username" name="username" value="{{formData.username}}">
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" id="password" class="form-control" name="password">
+      </div>
+
+      <button type="submit" class="btn btn-brand w-100 py-2">Iniciar sesión</button>
+
+    </form>
+
+    <div class="text-center mt-3">
+      <a href="/forgot-password" class="text-decoration-none">¿Olvidaste tu contraseña?</a>
+    </div>
+
+    <div class="text-center mt-2">
+      <a href="/record" class="text-decoration-none">Registrarme como cliente o delivery</a>
+    </div>
+
+    <div class="text-center mt-2">
+      <a href="/business-record" class="text-decoration-none">Registrarme como comercio</a>
+    </div>
+
+  </div>
+</div>   
